@@ -193,18 +193,17 @@ chmod +x AnchorTerm.AppImage
    ```
 
 2. Open `AnchorTerm.dmg` and drag **AnchorTerm** onto the **Applications** folder.
-3. First launch (the app is ad-hoc signed, not from a paid developer account):
-   in Applications, **right-click AnchorTerm → Open → Open**.
+3. Open AnchorTerm from Applications. Since 1.5.6 the app is signed with a Developer ID
+   and notarized by Apple, so it opens like any other downloaded app: no right-click,
+   no Terminal commands. Needs macOS 12 (Monterey) or later.
 
-   If macOS says **"AnchorTerm.app is damaged and can't be opened"** (Gatekeeper
-   on an internet-downloaded app), clear the quarantine flag once in Terminal:
-
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/AnchorTerm.app
-   # if it still won't open, re-apply an ad-hoc signature locally:
-   codesign --force --deep --sign - /Applications/AnchorTerm.app
-   open /Applications/AnchorTerm.app
-   ```
+**Coming from 1.5.5 or older?** Those builds were only ad-hoc signed, so install 1.5.6
+by hand once: quit AnchorTerm, then replace it in Applications with the new one. On the
+first launch macOS asks again for the permissions programs in your panes use (folders,
+microphone, automation and so on), and for your login password for
+**"AnchorTerm Safe Storage"**: choose **Always Allow**. This happens only once. Do not
+re-sign the app with `codesign --sign -` as older instructions said: that replaces
+Apple's signature.
 
 ### 🪟 Windows (`.exe`)
 
@@ -222,8 +221,9 @@ AnchorTerm checks for new versions at startup and every 6 hours:
 - **Windows installer (NSIS) and Linux AppImage**: updates download in the background. You see
   **"Update ready: Restart & update"** and it installs on restart.
 - **Linux `.deb` and macOS**: you are told a new version exists, with a quiet
-  **New** badge next to the version in the status bar. Auto-install is not available there (`.deb` is managed by
-  `apt`, and macOS in-place updates need a paid Apple Developer signature while the app is only ad-hoc signed). The Windows portable `.exe` is not verified to update in place either, so download the new file from Releases.
+  **New** badge next to the version in the status bar. Download the new file from Releases. Auto-install is not
+  available there yet (`.deb` is managed by `apt`; on macOS it is not turned on yet). The Windows portable `.exe`
+  is not verified to update in place either, so download the new file from Releases.
 
 ## How session resume works
 
@@ -268,7 +268,7 @@ An export file holds only workspace names, colours, layout, pane titles, folders
 The diagnostics report (`Copy diagnostics` in the palette) holds versions, platform, a fixed list of boolean and number settings, counts, saved-pane states, the data folder path and the last 200 log lines. Terminal output, scrollback, commands, environment values and folder or pane names are not inputs. Token-like text becomes `<secret>` and user and host names are replaced. Redaction is best effort, so read it before posting publicly.
 
 **Which platforms are supported?**
-macOS 11+ (Apple Silicon and Intel), Windows 10/11 (x64) and Linux x64 with glibc. There is no ARM Linux or Windows ARM build. The sidebar git branch is not available on Windows yet.
+macOS 12 (Monterey) or later (Apple Silicon and Intel), Windows 10/11 (x64) and Linux x64 with glibc. There is no ARM Linux or Windows ARM build. The sidebar git branch is not available on Windows yet.
 
 **Can I move my layout to another computer?**
 Yes. Use **Export workspaces…** and **Import workspaces…** in the palette or in Settings > Backup.
